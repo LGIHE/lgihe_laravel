@@ -64,8 +64,19 @@ class NewsResource extends Resource
                                 'undo',
                                 'redo',
                             ]),
-                        Forms\Components\TextInput::make('category')
-                            ->placeholder('e.g., Announcement, Achievement, Research'),
+                        Forms\Components\Select::make('category')
+                            ->options([
+                                'Academic' => 'Academic',
+                                'Announcements' => 'Announcements',
+                                'Student Life' => 'Student Life',
+                                'Research' => 'Research',
+                                'Community' => 'Community',
+                                'Awards' => 'Awards',
+                                'Events' => 'Events',
+                                'Partnerships' => 'Partnerships',
+                            ])
+                            ->searchable()
+                            ->placeholder('Select a category'),
                     ])
                     ->columns(2),
                 

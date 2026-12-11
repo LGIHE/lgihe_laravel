@@ -27,6 +27,7 @@ class PermissionSeeder extends Seeder
             'tenders' => ['view', 'create', 'update', 'delete'],
             'news' => ['view', 'create', 'update', 'delete'],
             'analytics' => ['view'],
+            'principal_profile' => ['view', 'create', 'update'],
         ];
 
         // Create permissions
@@ -101,6 +102,9 @@ class PermissionSeeder extends Seeder
             'create_news',
             'update_news',
             'delete_news',
+            'view_principal_profile',
+            'create_principal_profile',
+            'update_principal_profile',
         ])->get();
 
         $role->syncPermissions($permissions);
