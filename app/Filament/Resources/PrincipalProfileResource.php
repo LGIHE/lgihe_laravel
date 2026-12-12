@@ -40,6 +40,7 @@ class PrincipalProfileResource extends Resource
                 Forms\Components\Section::make('Photo')
                     ->schema([
                         Forms\Components\FileUpload::make('photo')
+                            ->disk('public')
                             ->label('Principal Photo')
                             ->image()
                             ->imageEditor()
@@ -99,6 +100,7 @@ class PrincipalProfileResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\ImageColumn::make('photo')
+                    ->disk('public')
                     ->circular(),
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),

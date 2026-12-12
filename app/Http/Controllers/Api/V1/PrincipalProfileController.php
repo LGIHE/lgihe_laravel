@@ -24,7 +24,7 @@ class PrincipalProfileController extends Controller
                 'name'       => $profile->name,
                 'title'      => $profile->title,
                 'photo_url'  => $profile->photo
-                    ? Storage::url($profile->photo)
+                    ? Storage::disk('public')->url($profile->photo)
                     : null,
                 'bio'        => $profile->bio,
                 'message'    => $profile->message,
