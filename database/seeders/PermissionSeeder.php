@@ -28,6 +28,8 @@ class PermissionSeeder extends Seeder
             'news' => ['view', 'create', 'update', 'delete'],
             'analytics' => ['view'],
             'principal_profile' => ['view', 'create', 'update'],
+            'galleries' => ['view', 'create', 'update', 'delete'],
+            'videos' => ['view', 'create', 'update', 'delete'],
         ];
 
         // Create permissions
@@ -105,6 +107,14 @@ class PermissionSeeder extends Seeder
             'view_principal_profile',
             'create_principal_profile',
             'update_principal_profile',
+            'view_galleries',
+            'create_galleries',
+            'update_galleries',
+            'delete_galleries',
+            'view_videos',
+            'create_videos',
+            'update_videos',
+            'delete_videos',
         ])->get();
 
         $role->syncPermissions($permissions);

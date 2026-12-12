@@ -14,6 +14,8 @@ use App\Http\Controllers\Api\V1\ProfileController;
 use App\Http\Controllers\Api\V1\PasswordSetupController;
 use App\Http\Controllers\Api\V1\AbuseReportController;
 use App\Http\Controllers\Api\V1\PrincipalProfileController;
+use App\Http\Controllers\Api\V1\GalleryController;
+use App\Http\Controllers\Api\V1\VideoController;
 use App\Http\Controllers\Api\V1\Admin\NewsAdminController;
 use App\Http\Controllers\Api\V1\Admin\ApplicationAdminController;
 use App\Http\Controllers\Api\V1\Admin\ContactInquiryAdminController;
@@ -26,6 +28,10 @@ Route::prefix('v1')->group(function () {
     Route::get('news/{slug}', [NewsController::class, 'show']);
 
     Route::get('principal', [PrincipalProfileController::class, 'show']);
+
+    Route::get('galleries', [GalleryController::class, 'index']);
+    Route::get('galleries/{slug}', [GalleryController::class, 'show']);
+    Route::get('videos', [VideoController::class, 'index']);
     
     Route::get('jobs', [JobListingController::class, 'index']);
     Route::get('jobs/{id}', [JobListingController::class, 'show']);
